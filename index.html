@@ -1,0 +1,178 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Selectra - Checklist Commercial Services</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <div id="app-container" class="app-container">
+        <!-- Header -->
+        <header class="header-commercial">
+            <div class="header-content">
+                <h1 class="logo-commercial">⚡ SELECTRA - CHECKLIST COMMERCIAL</h1>
+                <div class="counter-summary">
+                    <span class="counter-badge">Services souscrits: <span id="subscribed-count">0</span>/2</span>
+                </div>
+            </div>
+        </header>
+
+        <!-- Sidebar Commercial -->
+        <div class="sidebar-commercial">
+            <div class="sidebar-header">
+                <h2>🛍️ Services Payants</h2>
+                <div class="services-progress">
+                    <div class="progress-indicator">
+                        <span id="progress-text">Minimum 1 service recommandé</span>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Service AXA -->
+            <div class="service-item axa-service" data-service="axa">
+                <div class="service-header">
+                    <h3>🛡️ AXA Assistance</h3>
+                    <div class="service-price">6,99€/mois</div>
+                </div>
+                
+                <div class="service-controls">
+                    <div class="checkbox-group">
+                        <label class="service-checkbox">
+                            <input type="checkbox" id="axa-propose" class="propose-checkbox" data-service="axa">
+                            <span class="checkmark"></span>
+                            <span class="label-text">Proposé</span>
+                        </label>
+                        
+                        <label class="service-checkbox souscrit-group">
+                            <input type="checkbox" id="axa-souscrit" class="souscrit-checkbox" data-service="axa" disabled>
+                            <span class="checkmark"></span>
+                            <span class="label-text">Souscrit</span>
+                            <span class="selected-plan" id="axa-selected-plan"></span>
+                        </label>
+                    </div>
+                </div>
+
+                <div class="service-description">
+                    <p>Assistance 24/7, dépannage électricité, plomberie, serrurerie, vitrerie</p>
+                </div>
+            </div>
+
+            <!-- Service Offset Carbone -->
+            <div class="service-item offset-service" data-service="offset">
+                <div class="service-header">
+                    <h3>🌱 Offset Carbone</h3>
+                    <div class="service-price">2,99€ - 14,99€/mois</div>
+                </div>
+                
+                <div class="service-controls">
+                    <div class="checkbox-group">
+                        <label class="service-checkbox">
+                            <input type="checkbox" id="offset-propose" class="propose-checkbox" data-service="offset">
+                            <span class="checkmark"></span>
+                            <span class="label-text">Proposé</span>
+                        </label>
+                        
+                        <label class="service-checkbox souscrit-group">
+                            <input type="checkbox" id="offset-souscrit" class="souscrit-checkbox" data-service="offset" disabled>
+                            <span class="checkmark"></span>
+                            <span class="label-text">Souscrit</span>
+                            <span class="selected-plan" id="offset-selected-plan"></span>
+                        </label>
+                    </div>
+                </div>
+
+                <div class="service-description">
+                    <p>Compensation des émissions CO2 via projets écologiques certifiés</p>
+                </div>
+            </div>
+
+            <!-- Service MCP (maintenu mais secondaire) -->
+            <div class="service-item mcp-service" data-service="mcp">
+                <div class="service-header">
+                    <h3>👨‍💼 Mon Conseiller Perso</h3>
+                    <div class="service-price">6€ - 14€/mois</div>
+                </div>
+                
+                <div class="service-controls">
+                    <div class="checkbox-group">
+                        <label class="service-checkbox">
+                            <input type="checkbox" id="mcp-propose" class="propose-checkbox" data-service="mcp">
+                            <span class="checkmark"></span>
+                            <span class="label-text">Proposé</span>
+                        </label>
+                        
+                        <label class="service-checkbox souscrit-group">
+                            <input type="checkbox" id="mcp-souscrit" class="souscrit-checkbox" data-service="mcp" disabled>
+                            <span class="checkmark"></span>
+                            <span class="label-text">Souscrit</span>
+                            <span class="selected-plan" id="mcp-selected-plan"></span>
+                        </label>
+                    </div>
+                </div>
+
+                <div class="service-description">
+                    <p>Conseiller personnel pour optimiser vos contrats domestiques</p>
+                </div>
+            </div>
+
+            <!-- Résumé -->
+            <div class="sidebar-summary">
+                <div class="summary-card">
+                    <h4>📊 Résumé de vente</h4>
+                    <div class="summary-stats">
+                        <div class="stat-item">
+                            <span class="stat-label">Services proposés:</span>
+                            <span class="stat-value" id="proposed-count">0</span>
+                        </div>
+                        <div class="stat-item">
+                            <span class="stat-label">Services souscrits:</span>
+                            <span class="stat-value" id="subscribed-summary">0/2</span>
+                        </div>
+                        <div class="stat-item">
+                            <span class="stat-label">Objectif minimum:</span>
+                            <span class="stat-value objective">1 service</span>
+                        </div>
+                    </div>
+                    <div class="objective-status" id="objective-status">
+                        <span class="status-text">🎯 Objectif non atteint</span>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Modal de sélection des forfaits -->
+        <div class="modal plan-modal hidden" id="plan-modal">
+            <div class="modal-content">
+                <div class="modal-header">
+                    <h3 id="modal-title">Sélection du forfait</h3>
+                    <button type="button" class="modal-close" onclick="closePlanModal()">&times;</button>
+                </div>
+                <div class="modal-body">
+                    <div id="plan-options" class="plan-options">
+                        <!-- Options dynamiques -->
+                    </div>
+                </div>
+                <div class="modal-footer">
+                    <button type="button" class="btn btn--secondary" onclick="closePlanModal()">Annuler</button>
+                    <button type="button" class="btn btn--primary" id="confirm-plan" onclick="confirmPlan()">Confirmer</button>
+                </div>
+            </div>
+        </div>
+
+        <!-- Informations client (zone secondaire) -->
+        <div class="client-info">
+            <div class="info-card">
+                <h4>👤 Informations Client</h4>
+                <div class="info-fields">
+                    <input type="text" class="form-control" placeholder="Nom du client" id="client-name">
+                    <input type="text" class="form-control" placeholder="Téléphone" id="client-phone">
+                    <input type="email" class="form-control" placeholder="Email" id="client-email">
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script src="app.js"></script>
+</body>
+</html>
